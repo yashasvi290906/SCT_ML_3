@@ -1,0 +1,82 @@
+# PetInsight AI — Render Blueprint
+# Deploy the backend API service on Render.
+#
+# Usage:
+#   1. Push this repo to GitHub.
+#   2. In Render Dashboard → Blueprint → Connect repo.
+#   3. Set the required environment variables below.
+#
+# Services:
+#   - petinsight-api: FastAPI + Uvicorn web service
+
+services:
+  - type: web
+    name: petinsight-api
+    runtime: python
+    region: oregon
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # --forwarded-allow-ips=* trusts the platform edge proxy so X-Forwarded-For
+    # (the real client IP, used for rate limiting) is honoured. Container ports
+    # are only reachable through Render's proxy; if deploying on AWS/Azure with
+    # publicly exposed container ports, restrict this to the proxy's IP ranges.
+    startCommand: gunicorn app.main:app --workers 2 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --timeout 120 --graceful-timeout 30 --forwarded-allow-ips=*
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: STRUCTURED_LOG
+        value: "true"
+      - key: CORS_ORIGINS
+        value: '["https://your-frontend.vercel.app"]'
+      - key: TRUSTED_HOSTS
+        value: "api.yourdomain.com"
+      - key: MONGODB_URI
+        sync: false  # Set in Render Dashboard (secret)
+      - key: MONGODB_DB_NAME
+        value: petinsight_ai
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.60"
+      - key: DUPLICATE_THRESHOLD
+        value: "0.55"
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "30"
+      - key: RATE_LIMIT_UPLOAD_PER_MINUTE
+        value: "20"
+      - key: RATE_LIMIT_ADMIN_PER_MINUTE
+        value: "60"
+      - key: MODEL_PATH
+        value: ml/pytorch/checkpoints/best_model.pth
+      - key: MODEL_DEVICE
+        value: cpu
+      - key: DEFAULT_TOP_K
+        value: "3"
+      - key: ENABLE_METRICS
+        value: "true"
+      - key: SECURITY_HEADERS_ENABLED
+        value: "true"
+      - key: MAX_BATCH_FILES
+        value: "50"
+      - key: MAX_BATCH_SIZE_MB
+        value: "50"
+      - key: URL_FETCH_TIMEOUT_SECONDS
+        value: "10.0"
+      - key: URL_FETCH_MAX_MB
+        value: "10"
+      - key: LOG_REQUEST_BODY
+        value: "false"

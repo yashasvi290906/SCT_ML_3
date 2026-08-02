@@ -1,0 +1,9 @@
+{
+  "accuracy": 0.146,
+  "precision_weighted": 0.1538,
+  "recall_weighted": 0.146,
+  "f1_weighted": 0.1449,
+  "selected_model": "rbf",
+  "linear_val_acc": 0.0861,
+  "rbf_val_acc": 0.1568
+}

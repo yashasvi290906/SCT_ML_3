@@ -1,0 +1,41 @@
+# Proposed label set
+
+Sync with the GitHub API (`gh label create --force`) or with a label-sync
+action (e.g. `michelegera/labels-action`). All issue/PR templates in
+`.github/ISSUE_TEMPLATE/` reference labels from this set.
+
+## Area (choose one per issue/PR)
+- area/backend
+- area/frontend
+- area/ml — models, training, inference
+- area/explainability — Grad-CAM, saliency
+- area/admin — auth, moderation, retraining
+- area/analytics
+- area/devops — Docker, CI, deployment, observability
+- area/docs
+
+## Type
+- bug
+- enhancement
+- performance
+- security
+- refactor
+- testing
+
+## Status / workflow
+- triage — needs maintainer review
+- good first issue — beginner-friendly, well-scoped
+- help wanted
+- blocked
+- duplicate
+- wontfix
+- stale — no activity in 60 days
+- accepted — approved to implement
+
+## Priority
+- priority:high
+- priority:medium
+- priority:low
+
+## Release
+- release:blocker — must land before the next release

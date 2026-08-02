@@ -1,0 +1,168 @@
+# =====================================================================
+#  PetInsight AI - root .gitignore
+#  Merged from: root, backend/.gitignore, frontend/.gitignore
+#  Sections: python, venvs, envs, ML models, datasets, experiments,
+#  frontend, IDE, OS, caches, media, docker, repo rules, templates
+# =====================================================================
+
+# ── 1. Python artifacts ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pex/
+.tox/
+.nox/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+cython_debug/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# ── 2. Virtual environments ──────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.venvs/
+virtualenv/
+pip-wheel-metadata/
+
+# ── 3. Environment files (never commit secrets) ──────────────────────
+.env
+.env.*
+.env.local
+.env.*.local
+.envrc
+.envs/
+
+# ── 4. ML model artifacts (large, regenerated) ───────────────────────
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.torchscript
+*.tflite
+*.h5
+*.hdf5
+*.joblib
+*.pickle
+*.pkl
+*.pb
+*.safetensors
+*.mlmodel
+*.engine
+*.trt
+checkpoints/
+backend/models/*
+!backend/models/*.json
+!backend/models/*.md
+!backend/models/*.png
+
+# ── 5. Datasets (large, regenerated) ─────────────────────────────────
+backend/datasets/raw/
+backend/datasets/processed/*
+!backend/datasets/processed/*.json
+backend/datasets/metadata/*
+!backend/datasets/metadata/*.json
+!backend/datasets/metadata/*.png
+*.npy
+*.npz
+
+# ── 6. Experiment outputs (bulky, regenerated) ───────────────────────
+runs/
+results/
+experiments/
+wandb/
+lightning_logs/
+mlruns/
+.tensorboard/
+outputs/
+scratch/
+
+# ── 7. Node / frontend ───────────────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.vercel/
+.pnp.*
+.yarn/
+
+# ── 8. IDE / editor ──────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.slnx
+*.user
+*.userosscache
+
+# ── 9. OS / system files ─────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ── 10. Caches ───────────────────────────────────────────────────────
+.cache/
+pip-cache/
+.tmp/
+*.tmp
+
+# ── 11. Generated / media output ─────────────────────────────────────
+screenshots/
+media/
+videos/
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.psd
+*.ai
+
+# ── 12. Docker runtime ───────────────────────────────────────────────
+*.pid
+docker-compose.override.yml
+
+# ── 13. Template / example preservation (negations) ──────────────────
+!.env.example
+!.env.local.example
+!.env.*.example
+
+# ── 14. Repo-specific rules ──────────────────────────────────────────
+backend/artifacts/
+!backend/artifacts/
+backend/artifacts/**/*
+!backend/artifacts/**/
+!backend/artifacts/**/*.md
+_peek.py
+scratch/

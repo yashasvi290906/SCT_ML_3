@@ -1,0 +1,31 @@
+# ── Python / test artifacts ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.ruff_cache/
+
+# ── Environments (never commit secrets) ─────────────────────────────
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ── Datasets (large, regenerated) ───────────────────────────────────
+datasets/raw/
+datasets/processed/*
+!datasets/processed/*.json
+datasets/metadata/*.db
+
+# ── Model artifacts (large, regenerated) ────────────────────────────
+ml/pytorch/checkpoints/
+ml/**/checkpoints/
+*.pth
+*.onnx
+*.torchscript
+
+# ── Local scratch ───────────────────────────────────────────────────
+_peek.py
+scratch/

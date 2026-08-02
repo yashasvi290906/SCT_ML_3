@@ -1,0 +1,12 @@
+# Coverage measurement policy for the API/service layer.
+#
+# The production gate measures the runtime service surface of the API
+# (app/ minus training-side infra). The training packages below are
+# exercised by the training pipeline CLI scripts (ml/), not by the
+# server, so they are excluded from the CI coverage gate.
+[run]
+omit =
+    app/dataset/*
+    app/features/*
+    app/models/*
+    app/core/redis_rate_limit.py

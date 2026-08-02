@@ -1,0 +1,99 @@
+{
+  "dataset": "Oxford-IIIT Pet Dataset",
+  "generated_at": "2026-07-30T12:06:16.701669Z",
+  "source_metadata": "datasets\\processed\\feature_metadata.json",
+  "total_images": 7349,
+  "total_breeds": 37,
+  "cat_images": 2371,
+  "dog_images": 4978,
+  "cat_dog_ratio": {
+    "cat_pct": 32.26,
+    "dog_pct": 67.74
+  },
+  "breed_distribution": {
+    "American Bulldog": 200,
+    "American Pit Bull Terrier": 200,
+    "Basset Hound": 200,
+    "Beagle": 200,
+    "Bengal Cat": 200,
+    "Birman Cat": 200,
+    "British Shorthair Cat": 200,
+    "Chihuahua": 200,
+    "English Setter": 200,
+    "German Shorthaired": 200,
+    "Great Pyrenees": 200,
+    "Havanese": 200,
+    "Japanese Chin": 200,
+    "Leonberger": 200,
+    "Maine Coon Cat": 200,
+    "Miniature Pinscher": 200,
+    "Persian Cat": 200,
+    "Pomeranian": 200,
+    "Pug": 200,
+    "Ragdoll Cat": 200,
+    "Russian Blue Cat": 200,
+    "Saint Bernard": 200,
+    "Samoyed": 200,
+    "Shiba Inu": 200,
+    "Sphynx Cat": 200,
+    "Wheaten Terrier": 200,
+    "Yorkshire Terrier": 200,
+    "Boxer": 199,
+    "Keeshond": 199,
+    "Scottish Terrier": 199,
+    "Siamese Cat": 199,
+    "Abyssinian Cat": 198,
+    "English Cocker Spaniel": 196,
+    "Newfoundland": 196,
+    "Egyptian Mau Cat": 190,
+    "Staffordshire Bull Terrier": 189,
+    "Bombay Cat": 184
+  },
+  "largest_breed": {
+    "name": "American Bulldog",
+    "count": 200
+  },
+  "smallest_breed": {
+    "name": "Bombay Cat",
+    "count": 184
+  },
+  "images_per_breed_stats": {
+    "min": 184,
+    "max": 200,
+    "mean": 198.6,
+    "median": 200.0,
+    "std": 3.5
+  },
+  "feature_dimensions": 76176,
+  "average_feature_length": 76176,
+  "feature_dtype": "float32",
+  "hog_config": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys",
+    "transform_sqrt": false,
+    "backend": "skimage"
+  },
+  "preprocessing": {
+    "target_size": [
+      380,
+      380
+    ],
+    "use_grayscale": false,
+    "use_hist_equal": false,
+    "denoise_strength": null
+  },
+  "processing": {
+    "total_time_seconds": 498.37,
+    "average_time_per_image_seconds": 0.0678,
+    "n_skipped": 0,
+    "n_failed": 0
+  }
+}

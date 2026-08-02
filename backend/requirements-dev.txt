@@ -1,0 +1,8 @@
+# Test dependencies (CI + local development)
+# Runtime deps live in requirements.txt; install both for the test suite:
+#   pip install -r requirements.txt -r requirements-dev.txt
+pytest==9.1.1
+pytest-asyncio==1.4.0
+pytest-cov==7.1.0
+mongomock==4.3.0
+mongomock-motor==0.0.36

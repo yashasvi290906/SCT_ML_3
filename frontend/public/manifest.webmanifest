@@ -1,0 +1,23 @@
+{
+  "name": "PetInsight AI — AI-Powered Pet Breed Identification",
+  "short_name": "PetInsight",
+  "description": "Identify dog and cat breeds instantly with AI. Confidence-scored predictions, explainable Grad-CAM heatmaps and 37 breed profiles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf7",
+  "theme_color": "#fafaf7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/og-image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

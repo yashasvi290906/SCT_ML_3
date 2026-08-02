@@ -1,0 +1,44 @@
+{
+  "backend": "pytorch",
+  "device": "cpu",
+  "model": "efficientnet_b0",
+  "version": "1.0.0",
+  "iterations": 3,
+  "warmup": 1,
+  "image_count": 8,
+  "timings": {
+    "preprocess": {
+      "mean_ms": 8.36,
+      "median_ms": 8.31,
+      "p95_ms": 11.15,
+      "min_ms": 5.64,
+      "max_ms": 11.73
+    },
+    "inference": {
+      "mean_ms": 90.38,
+      "median_ms": 87.72,
+      "p95_ms": 94.82,
+      "min_ms": 82.25,
+      "max_ms": 156.63
+    },
+    "postprocess": {
+      "mean_ms": 0.32,
+      "median_ms": 0.28,
+      "p95_ms": 0.46,
+      "min_ms": 0.22,
+      "max_ms": 0.77
+    },
+    "total": {
+      "mean_ms": 99.07,
+      "median_ms": 96.83,
+      "p95_ms": 101.46,
+      "min_ms": 89.1,
+      "max_ms": 166.13
+    }
+  },
+  "memory": {
+    "rss_mb": 605.015625,
+    "trace_peak_mb": 6.226161956787109,
+    "cuda_mb": null
+  }
+}
